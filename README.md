@@ -2,7 +2,7 @@
 
 **MERN Stack Developer Portfolio | Lucknow, Uttar Pradesh**
 
-A fully responsive, ultra-luxury, recruiter-impressive portfolio website built with React + Vite.
+A responsive developer portfolio built with React and Vite, showcasing projects, learning milestones, and experience. The public résumé and project links are intentional portfolio content; review them before publishing new personal details.
 
 ---
 
@@ -10,7 +10,7 @@ A fully responsive, ultra-luxury, recruiter-impressive portfolio website built w
 
 ```bash
 # 1. Install dependencies
-npm install
+npm ci
 
 # 2. Start development server
 npm run dev
@@ -114,3 +114,7 @@ vercel --prod
 ---
 
 *Crafted with dedication by Vijay Kumar Chaudhary*
+
+## Repository hygiene
+
+Use the locked dependencies with npm ci and build from source. The existing tracked dependency/build directories require a separate deployment-verified cleanup; the ignore rules prevent adding new local artifacts. See [secret prevention](docs/secret-prevention.md) for the opt-in local hook and CI scan.
