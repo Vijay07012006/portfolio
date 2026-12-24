@@ -12,7 +12,7 @@ Vijay Kumar Chaudhary's developer portfolio. A dark-gold React and Vite site sho
 - **Beauty Parlour** and all 27 original learning archive entries are preserved. Source buttons are shown only for verified project-specific repositories.
 
 ## Run locally
-Requires Node 22.12+ or Node 24 LTS.
+Requires Node 24.x (matched to CI and Vercel).
 ```bash
 npm ci
 npm test
