@@ -2,7 +2,7 @@
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SectionTitle from '../components/SectionTitle';
 import TimelineItem from '../components/TimelineItem';
-import { TRAITS, PERSONAL_INFO } from '../data/timeline';
+import { TRAITS, PERSONAL_INFO, TIMELINE } from '../data/timeline';
 
 export default function About() {
   useScrollReveal();
@@ -13,7 +13,7 @@ export default function About() {
       <section className="section-luxury">
         <div className="container">
           <div className="row g-5 align-items-center">
-            
+
             {/* Profile frame */}
             <div className="col-lg-4 text-center reveal-left">
               <div className="d-flex justify-content-center mb-4">
@@ -35,38 +35,22 @@ export default function About() {
               <h3 style={{ marginBottom: '0.2rem' }}>{PERSONAL_INFO.name}</h3>
 
               <p style={{ color: 'var(--color-gold)', fontSize: '0.82rem', letterSpacing: '2px', textTransform: 'uppercase' }}>
-                MERN Stack Developer
+                MERN Full-Stack Developer
               </p>
 
               <p style={{ color: 'var(--text-muted)', fontSize: '0.82rem', marginTop: '6px' }}>
                 <i className="fas fa-map-marker-alt me-2" style={{ color: 'var(--color-gold)' }}></i>
-                Lucknow, Uttar Pradesh
+                Uttar Pradesh, India
               </p>
             </div>
 
             {/* Story */}
             <div className="col-lg-8 reveal-right">
-              <SectionTitle eyebrow="About Me" heading="My Story" />
+              <SectionTitle level={1} eyebrow="About Me" heading="My Story" />
 
-              <p className="about-intro-text mb-3">
-                After completing Intermediate in 2023, I dedicated myself fully to preparing for <strong>JEE Mains and JEE Advanced</strong> for two years. During this period, my entire focus was competitive exam preparation — no technical studies.
-              </p>
-
-              <p className="about-intro-text mb-3">
-                Those two years built strong analytical ability, disciplined study habits, consistency, patience, and structured problem-solving thinking — qualities that now define my approach to software development.
-              </p>
-
-              <p className="about-intro-text mb-3">
-                In <strong>June 2025</strong>, I officially started my technical journey. I began with <strong>C programming</strong> to understand logic deeply, followed by <strong>Data Structures and Algorithms in C</strong> to strengthen my core problem-solving foundation.
-              </p>
-
-              <p className="about-intro-text mb-3">
-                After building strong logic fundamentals, I transitioned into <strong>HTML, CSS, and JavaScript</strong>, creating multiple real-world projects. Then I progressed to <strong>Bootstrap</strong> for responsive UI development and <strong>React.js</strong> for modern frontend architecture.
-              </p>
-
-              <p className="about-intro-text">
-                Currently, I am advancing into the complete <strong>MERN Stack</strong> — learning <strong>Node.js, Express.js, MongoDB, and JWT authentication</strong> to become a strong full-stack developer. Alongside this, I started <strong>BBA in January 2026</strong> to build business understanding with technical skills.
-              </p>
+              <p className="about-intro-text mb-3">I'm an independent MERN full-stack developer who likes to understand how a system works before building it. My projects bring together responsive interfaces, Node.js APIs, MongoDB and PostgreSQL, authentication, and AI-assisted workflows.</p>
+              <p className="about-intro-text mb-3">After Class 12, I spent two years preparing for JEE. In 2025, I began technical learning and completed six months of structured MERN internship training. I started independent development in March 2026 and am pursuing a BBA at IGNOU.</p>
+              <p className="about-intro-text">My current focus is reliable software: tenant isolation, application security, clear documentation and regression testing. I use AI-assisted development to accelerate exploration and review, while validating the results through hands-on engineering.</p>
             </div>
           </div>
         </div>
@@ -75,7 +59,7 @@ export default function About() {
       {/* ── TIMELINE ── */}
       <section className="section-luxury section-alt">
         <div className="container">
-          <SectionTitle 
+          <SectionTitle
             eyebrow="Journey"
             heading="Detailed Learning Timeline"
             subtext="From JEE preparation to structured technical development."
@@ -85,36 +69,7 @@ export default function About() {
             <div className="col-lg-8">
               <div className="timeline-luxury">
 
-                <TimelineItem
-                  year="2023 - 2025"
-                  title="JEE Mains & Advanced Preparation"
-                  description="Dedicated two full years purely to competitive exam preparation. Developed analytical thinking, structured problem-solving approach, discipline, patience, and consistency."
-                />
-
-                <TimelineItem
-                  year="June 2025"
-                  title="Started Technical Learning"
-                  description="Began learning C programming to build deep logical understanding."
-                />
-
-                <TimelineItem
-                  year="2025"
-                  title="Logic Building & DSA in C"
-                  description="Focused on Data Structures and Algorithms in C to strengthen problem-solving skills."
-                />
-
-                <TimelineItem
-                  year="Late 2025"
-                  title="Frontend Development"
-                  description="Learned HTML, CSS, JavaScript and built multiple practical projects to understand real-world web development."
-                />
-
-                <TimelineItem
-                  year="2026"
-                  title="React & MERN Stack"
-                  description="Progressed into React.js and backend technologies including Node.js, Express.js, MongoDB, and JWT authentication."
-                />
-
+                {TIMELINE.map(t=><TimelineItem key={t.title} {...t}/>)}
               </div>
             </div>
 
@@ -123,19 +78,19 @@ export default function About() {
               <div className="why-hire-card mb-4 reveal">
                 <div className="section-eyebrow">Why Hire Me</div>
                 <p style={{ color: '#ccc', lineHeight: '1.9', fontSize: '0.92rem' }}>
-                  I bring something rare: <strong style={{ color: 'var(--color-gold)' }}>structured thinking from JEE preparation</strong> combined with hands-on full-stack development skills. I don't just follow tutorials — I understand the fundamentals deeply and apply them to real problems.
+                  I bring structured problem-solving, hands-on implementation, and a willingness to explain and test my engineering decisions.
                 </p>
                 <p style={{ color: '#888', fontSize: '0.85rem', marginTop: '1rem' }}>
-                  My JEE journey built resilience and analytical depth. My transition to tech was deliberate, thorough, and project-driven. My internship gave me real team experience. My BBA gives me business awareness.
+                  My JEE journey built resilience and analytical depth. My transition to tech was deliberate, thorough, and project-driven. My completed internship built practical foundations; my BBA adds business context.
                 </p>
               </div>
 
               <div className="glass-card-static p-4 reveal">
                 <div className="section-eyebrow">Work Ethic</div>
                 <p style={{ color: '#888', fontSize: '0.85rem', lineHeight: '1.8', fontStyle: 'italic' }}>
-                  "I approach every project with the same discipline I used for JEE preparation — consistent daily effort, deep focus, and never stopping until I truly understand the concept, not just the syntax."
+                  Curiosity, consistency and a focus on understanding the fundamentals rather than just syntax.
                 </p>
-                <p style={{ color: 'var(--color-gold)', fontSize: '0.78rem', letterSpacing: '1px', marginTop: '1rem' }}>— Vijay Kumar Chaudhary</p>
+
               </div>
             </div>
           </div>

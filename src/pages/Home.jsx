@@ -1,71 +1,21 @@
 // src/pages/Home.jsx
 import { Link } from 'react-router-dom';
-import { useTyping } from '../hooks/useTyping';
+import ProjectCard from '../components/ProjectCard';
+import { FEATURED } from '../data/featured';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 import SectionTitle from '../components/SectionTitle';
 import TimelineItem from '../components/TimelineItem';
-import { PERSONAL_INFO, TRAITS } from '../data/timeline';
-
-const TYPING_TEXTS = [
-  'MERN Stack Developer',
-  'React Developer',
-  'Full Stack Enthusiast',
-  'Problem Solver',
-];
+import { PERSONAL_INFO, TRAITS, TIMELINE } from '../data/timeline';
 
 const QUICK_STATS = [
-  { n: '5',  l: 'Months Coding'    },
-  { n: '15+', l: 'JS Projects'     },
-  { n: '4+',  l: 'React Projects'  },
-  { n: '8mo', l: 'Internship'      },
+  { n:'MERN', l:'Core stack' },
+  { n:'6 mo', l:'Completed internship' },
+  { n:'2026', l:'Independent developer' },
 ];
-
-const HOME_TIMELINE = [
-  {
-    date: '2021',
-    title: 'Completed Class 10th',
-    body: 'Successfully completed High School with strong focus on Mathematics and Science subjects.',
-  },
-  {
-    date: '2023',
-    title: 'Completed Class 12th',
-    body: 'Finished Intermediate education and decided to prepare for competitive engineering entrance exams.',
-  },
-  {
-    date: '2023 – 2025',
-    title: 'JEE Mains & Advanced Preparation',
-    body: 'Dedicated two full years completely to JEE preparation. Built analytical thinking, structured problem-solving mindset, discipline, patience, and strong mental consistency.',
-  },
-  {
-    date: '22 June 2025',
-    title: 'Started MERN Stack Internship',
-    body: 'Officially enrolled in MERN Stack internship at Softpro India. Began structured technical learning journey from scratch.',
-  },
-  {
-    date: 'Mid 2025',
-    title: 'Frontend Foundations',
-    body: 'Learned HTML, CSS, JavaScript and Bootstrap. Built multiple frontend and logic-based projects to strengthen core web fundamentals.',
-  },
-  {
-    date: 'Late 2025',
-    title: 'Logic Building, C & DSA',
-    body: 'Studied C programming and Data Structures & Algorithms to strengthen core programming logic and problem-solving ability.',
-  },
-  {
-    date: 'Early 2026',
-    title: 'React Development',
-    body: 'Transitioned into React.js and built dynamic, component-based frontend applications.',
-  },
-  {
-    date: '2026 – Present (February)',
-    title: 'Backend & MERN Stack',
-    body: 'Currently learning and building backend systems using Node.js, Express.js, MongoDB, JWT authentication and REST APIs as part of full MERN stack development.',
-    highlight: true,
-  },
-];
+const HOME_TIMELINE = TIMELINE.slice(-4);
 
 export default function Home() {
-  const typedText = useTyping(TYPING_TEXTS);
+
   useScrollReveal();
 
   return (
@@ -98,7 +48,7 @@ export default function Home() {
             <div className="col-lg-8 order-lg-1">
               <div className="hero-eyebrow">
                 <i className="fas fa-circle" style={{ fontSize: '7px', color: '#4caf50' }}></i>
-                Available for Opportunities &mdash; Lucknow, U.P.
+                Open to full-time roles & freelance projects
               </div>
 
               <h1 className="hero-name mb-2">
@@ -106,16 +56,10 @@ export default function Home() {
                 <span className="hero-name-gold">Chaudhary</span>
               </h1>
 
-              <div className="hero-typing-wrap">
-                {typedText}
-                <span className="typing-cursor"></span>
-              </div>
+              <div className="hero-typing-wrap">MERN Full-Stack Developer</div>
 
               <p className="hero-desc">
-                A passionate MERN Stack Developer from Lucknow with strong foundations built through
-                JEE preparation, C programming, and hands-on project development. Currently interning at{' '}
-                <strong style={{ color: 'var(--color-gold)' }}>Softpro India</strong> while pursuing BBA
-                to combine technology with business thinking.
+                I build responsive web applications, secure APIs, database-backed SaaS features and AI-assisted workflows. Independent developer specializing in React, Node.js, Express and MongoDB, with Next.js, TypeScript and PostgreSQL experience.
               </p>
 
               <div className="hero-cta-group">
@@ -123,7 +67,7 @@ export default function Home() {
                 <Link to="/contact"   className="btn-luxury-outline"><i className="fas fa-paper-plane me-2"></i>Contact Me</Link>
                 <Link to="/resume"    className="btn-luxury-outline"><i className="fas fa-file-alt me-2"></i>View Resume</Link>
                 <a
-                  href="/assets/Resume - Vijay-2.pdf"
+                  href="/assets/Vijay_Kumar_Developer_Resume.pdf"
                   download="Vijay_Kumar_Chaudhary_Resume.pdf"
                   className="btn-luxury-maroon"
                 ><i className="fas fa-download me-2"></i>Download CV</a>
@@ -148,6 +92,11 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="section-luxury section-alt"><div className="container">
+        <SectionTitle eyebrow="Selected work" heading="Builds with real evidence" subtext="Independent software projects, live demos and work in progress." />
+        <div className="row g-4">{FEATURED.filter(p=>p.featured).map(p=><div key={p.id} className="col-md-6"><ProjectCard project={p}/></div>)}</div>
+        <div className="mt-4"><Link className="btn-luxury-outline" to="/projects">Explore all projects</Link> <Link className="btn-luxury-gold" to="/services">Work with me</Link></div>
+      </div></section>
       {/* ── QUICK JOURNEY ── */}
       <section className="section-luxury section-alt">
         <div className="container">
@@ -168,11 +117,11 @@ export default function Home() {
               <div className="glass-card p-4">
                 <div className="section-eyebrow mb-3">Current Focus</div>
                 {[
-                  'Building SoftproInnovation platform',
-                  'Deepening React & Node expertise',
+                  'AI workflow automation and secure applications',
+                  'MERN, Next.js, TypeScript and PostgreSQL',
                   // 'Learning Next.js & TypeScript',
                   'BBA — Business mindset development',
-                  'Open to full-time / internship roles',
+                  'Open to junior full-time and freelance roles',
                 ].map((item) => (
                   <div key={item} className="d-flex gap-3 align-items-start mb-3">
                     <i className="fas fa-check" style={{ color: 'var(--color-gold)', marginTop: '3px', fontSize: '0.8rem', flexShrink: 0 }}></i>

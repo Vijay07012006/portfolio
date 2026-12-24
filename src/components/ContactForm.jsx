@@ -1,113 +1,17 @@
-// src/components/ContactForm.jsx
-import { useState } from 'react';
-
-const INITIAL = { name: '', email: '', phone: '', message: '' };
-
-export default function ContactForm({ onSuccess }) {
-  const [form, setForm] = useState(INITIAL);
-  const [errors, setErrors] = useState({});
-  const [submitting, setSubmitting] = useState(false);
-
-  const validate = () => {
-    const e = {};
-    if (!form.name.trim())               e.name    = 'Name is required.';
-    if (!form.email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) e.email = 'Valid email required.';
-    if (!form.message.trim())            e.message = 'Message cannot be empty.';
-    return e;
-  };
-
-  const handleChange = (e) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-    if (errors[e.target.name]) setErrors({ ...errors, [e.target.name]: '' });
-  };
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const errs = validate();
-    if (Object.keys(errs).length) { setErrors(errs); return; }
-    setSubmitting(true);
-    /* Simulate submission (frontend only) */
-    setTimeout(() => {
-      setSubmitting(false);
-      setForm(INITIAL);
-      setErrors({});
-      if (onSuccess) onSuccess();
-    }, 900);
-  };
-
-  return (
-    <form onSubmit={handleSubmit} noValidate>
-      <div className="row g-3">
-        {/* Name */}
-        <div className="col-sm-6">
-          <label className="form-label-luxury">Name *</label>
-          <input
-            type="text"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Your full name"
-            className="form-control form-control-luxury"
-          />
-          {errors.name && <div className="form-error">{errors.name}</div>}
-        </div>
-
-        {/* Email */}
-        <div className="col-sm-6">
-          <label className="form-label-luxury">Email *</label>
-          <input
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="your@email.com"
-            className="form-control form-control-luxury"
-          />
-          {errors.email && <div className="form-error">{errors.email}</div>}
-        </div>
-
-        {/* Phone */}
-        <div className="col-12">
-          <label className="form-label-luxury">Phone (Optional)</label>
-          <input
-            type="tel"
-            name="phone"
-            value={form.phone}
-            onChange={handleChange}
-            placeholder="+91 XXXXX XXXXX"
-            className="form-control form-control-luxury"
-          />
-        </div>
-
-        {/* Message */}
-        <div className="col-12">
-          <label className="form-label-luxury">Message *</label>
-          <textarea
-            name="message"
-            value={form.message}
-            onChange={handleChange}
-            rows={5}
-            placeholder="Tell me about your opportunity or project..."
-            className="form-control form-control-luxury"
-          ></textarea>
-          {errors.message && <div className="form-error">{errors.message}</div>}
-        </div>
-
-        {/* Submit */}
-        <div className="col-12">
-          <button
-            type="submit"
-            disabled={submitting}
-            className="btn-luxury-gold w-100 justify-content-center"
-            style={{ padding: '15px' }}
-          >
-            {submitting
-              ? <><i className="fas fa-spinner fa-spin me-2"></i>Sending...</>
-              : <><i className="fas fa-paper-plane me-2"></i>Send Message</>
-            }
-          </button>
-        </div>
-      </div>
-    </form>
-  );
+import {useEffect,useState} from 'react';
+import { PERSONAL_INFO } from '../data/timeline';
+import { createContactDraft } from '../data/contact.js';
+export default function ContactForm(){
+ const [form,setForm]=useState({name:'',email:'',subject:'',message:''});const [status,setStatus]=useState('');const [draft,setDraft]=useState(null);const [direct,setDirect]=useState(false);const [sending,setSending]=useState(false);const [accepted,setAccepted]=useState(false);
+ useEffect(()=>{const controller=new AbortController();fetch('/api/contact',{signal:controller.signal}).then(r=>r.ok?r.json():null).then(r=>setDirect(r?.enabled===true)).catch(()=>{});return()=>controller.abort();},[]);
+ const change=e=>{setForm({...form,[e.target.name]:e.target.value});setDraft(null);setAccepted(false);setStatus('')};
+ const submit=e=>{e.preventDefault();try{const d=createContactDraft(form,PERSONAL_INFO.email);setDraft(d);setStatus('Email draft ready. Nothing has been sent yet. Choose Open email app or copy the message.');}catch{setStatus('Please enter a valid name, email, subject and message.');}};
+ const send=async()=>{setSending(true);setStatus('Submitting to the email provider…');try{const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(form)}); const result=await res.json();if(!res.ok||result.accepted!==true)throw Error('unavailable');setAccepted(true);setStatus('Accepted by the email provider. Inbox delivery is not yet confirmed.');}catch{setStatus('Direct sending was not confirmed. Use the email draft or LinkedIn; please avoid retrying immediately.');}finally{setSending(false)}};
+ const copy=async()=>{try{await navigator.clipboard.writeText(draft.text);setStatus('Draft copied. Paste it into your email app and send when ready.');}catch{setStatus('Copy is unavailable. Select and copy the displayed draft manually.');}};
+ return <form onSubmit={submit}><div className="row g-3">{[['name','Name','text',100],['email','Email','email',254],['subject','Subject','text',120]].map(([name,label,type,maxLength])=><div className="col-12" key={name}><label htmlFor={name} className="form-label-luxury">{label}</label><input id={name} name={name} type={type} value={form[name]} onChange={change} maxLength={maxLength} required className="form-control form-control-luxury"/></div>)}
+ <div className="col-12"><label htmlFor="message" className="form-label-luxury">Message</label><textarea id="message" name="message" rows={5} maxLength={2000} required value={form.message} onChange={change} className="form-control form-control-luxury"/></div>
+ <div className="col-12"><button className="btn-luxury-gold" type="submit">Prepare email draft</button></div>
+ </div><p className="mt-3" role="status" aria-live="polite">{status}</p>
+ {draft&&<div className="glass-card-static p-3"><p>Review your draft below.</p><textarea aria-label="Prepared email draft" className="form-control form-control-luxury" readOnly value={draft.text} rows={5}/><div className="d-flex flex-wrap gap-2 mt-3">{direct&&<button className="btn-luxury-gold" type="button" disabled={sending||accepted} onClick={send}>{sending?'Sending…':'Send through website'}</button>}<a className="btn-luxury-gold" href={draft.url}>Open email app</a><button className="btn-luxury-outline" type="button" onClick={copy}>Copy draft</button></div></div>}
+ </form>
 }

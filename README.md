@@ -1,120 +1,39 @@
-# VKC Portfolio — Vijay Kumar Chaudhary
+# VKC Portfolio
 
-**MERN Stack Developer Portfolio | Lucknow, Uttar Pradesh**
+Vijay Kumar Chaudhary's developer portfolio. A dark-gold React and Vite site showcasing MERN, secure backend systems, AI workflow automation, real project evidence, and independent development.
 
-A responsive developer portfolio built with React and Vite, showcasing projects, learning milestones, and experience. The public résumé and project links are intentional portfolio content; review them before publishing new personal details.
+**Live portfolio:** [VKC](https://portfolio-seven-omega-mob61802x9.vercel.app/)
 
----
+## Projects
+- **Slack AI Agent:** public demo uses explicitly fictional records; production imagery is cropped and contains no private workspace information.
+- **LOGIFORGE:** public Next.js and TypeScript demo with actual project screenshots.
+- **Workspace HRMS:** private work; only a descriptive case study is available.
+- **EnterpriseOS:** active architecture/development; planned capabilities not claimed as deployed.
+- **Beauty Parlour** and all 27 original learning archive entries are preserved. Source buttons are shown only for verified project-specific repositories.
 
-## 🚀 Quick Start
-
+## Run locally
+Requires Node 22.12+ or Node 24 LTS.
 ```bash
-# 1. Install dependencies
 npm ci
-
-# 2. Start development server
+npm test
 npm run dev
-
-# 3. Open browser
-# http://localhost:5173
-```
-
----
-
-## 🏗️ Project Structure
-
-```
-src/
-├── components/        # Reusable UI components
-├── pages/             # Route-level pages
-├── styles/            # External CSS files only
-│   ├── variables.css
-│   ├── layout.css
-│   ├── animations.css
-│   ├── components.css
-│   └── pages.css
-├── data/              # Centralized data (projects, skills, timeline)
-├── hooks/             # Custom React hooks
-├── App.jsx
-└── main.jsx
-```
-
----
-
-## 📄 Pages
-
-| Route | Page |
-|-------|------|
-| `/` | Home (Hero, Stats, Journey) |
-| `/about` | About (Story, Timeline, Traits) |
-| `/skills` | Skills (Animated Progress Bars) |
-| `/projects` | Projects (Filter + Cards) |
-| `/projects/:id` | Project Detail |
-| `/experience` | Internship Experience |
-| `/resume` | Resume + Download |
-| `/github` | GitHub Stats (Live API) |
-| `/contact` | Contact Form |
-| `/docs` | Technical Documentation |
-
----
-
-## 🎨 Theme Colors
-
-| Name | Hex |
-|------|-----|
-| Luxury Gold | `#D4AF37` |
-| Deep Maroon | `#5B0F14` |
-| Royal Orange | `#E67E22` |
-| White | `#FFFFFF` |
-| Matte Black | `#111111` |
-
----
-
-## 🛠️ Tech Stack
-
-- **React 18** — UI Framework
-- **Vite 5** — Build Tool
-- **React Router DOM v6** — Client-side Routing
-- **Bootstrap 5** — Responsive Grid & Utilities
-- **Axios** — GitHub API Fetching
-- **Custom CSS** — Luxury Theme & Animations
-
----
-
-## 📦 Build for Production
-
-```bash
 npm run build
-# Output: /dist folder
+npm audit
 ```
 
----
+## Design and accessibility
+Existing black, gold, maroon, Playfair Display and Poppins visual identity. Responsive menus, keyboard focus, reduced-motion support, real work samples, semantic labels and accessible local contact draft flow.
 
-## 🌐 Deploy
+## Deployment and privacy
+Vercel builds `dist` from the locked source and rewrites direct application routes, including project detail pages. Local fonts and dependencies avoid unnecessary CDNs; CSP limits executable script origins. The contact form prepares a reviewable mail draft, then opens the visitor's own email client; the site does not claim delivery or store messages. No server secret is needed, and no direct-mail provider is configured. Do not commit private configuration, personal access tokens, real workspace records, or unreviewed screenshots. Public résumé intentionally omits personal phone/address.
 
-**Netlify:**
-```bash
-netlify deploy --prod --dir=dist
-```
+GitHub Actions checks the build, tests, dependency audit and pinned Gitleaks scan. `node_modules` and compiled `dist` are not tracked. See [secret prevention](docs/secret-prevention.md).
 
-**Vercel:**
-```bash
-vercel --prod
-```
+## Notes
+Project statuses are evidence-based and can evolve; private or planned work is explicitly labeled. The public demo does not execute real Slack/provider actions. To enable automatic form delivery in future, first provision a separate verified email sender and durable abuse prevention; credentials must be configured only in protected server environment variables.
 
----
+### Optional direct contact delivery
 
-## 📞 Contact
+The default contact experience works without secrets. To activate the optional Vercel serverless endpoint, configure **server-side only** `CONTACT_MAIL_API_KEY` (Resend), `CONTACT_FROM` (verified sender), `CONTACT_ALLOWED_ORIGIN` (exact production HTTPS origin), `CONTACT_RATE_LIMIT_URL` (Upstash REST endpoint) and `CONTACT_RATE_LIMIT_TOKEN`. The recipient is fixed to the existing professional email. No public browser token is used. The endpoint fails closed on missing config or limiter failure, validates origin/content/size and applies atomic global per-minute/per-day limits. A successful response means provider acceptance, not verified inbox delivery. Verify setup with an authorized test before enabling. Never reuse credentials from another project, and never paste them in chat. No paid plan or provider enrollment was performed.
 
-- **Phone:** +91 8429741136
-- **Email:** vkc80905@gmail.com
-- **GitHub:** [Vijay07012006](https://github.com/Vijay07012006)
-- **LinkedIn:** [vijay-kumar-6b9827311](https://www.linkedin.com/in/vijay-kumar-6b9827311/)
-
----
-
-*Crafted with dedication by Vijay Kumar Chaudhary*
-
-## Repository hygiene
-
-Use the locked dependencies with npm ci and build from source. The existing tracked dependency/build directories require a separate deployment-verified cleanup; the ignore rules prevent adding new local artifacts. See [secret prevention](docs/secret-prevention.md) for the opt-in local hook and CI scan.
+Optional browser regression tests: install Python Playwright and Chromium, run `npm run build` and `npm run preview -- --port 4199`, then in a second terminal run `python scripts/browser-smoke.py`. The suite exercises route rendering across four viewport sizes, project filtering, the non-sending contact draft, mobile navigation and provider-failure fallback. It does not send email or contact third-party services.

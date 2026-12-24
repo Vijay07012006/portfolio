@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://portfolio-seven-omega-mob61802x9.vercel.app/sitemap.xml
