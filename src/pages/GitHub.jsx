@@ -36,7 +36,7 @@ export default function GitHub() {
   return (
     <section className="section-luxury">
       <div className="container">
-        <SectionTitle eyebrow="Open Source" heading="GitHub Activity" subtext="Live data fetched directly from GitHub API using Axios." />
+        <SectionTitle level={1} eyebrow="Open Source" heading="GitHub Activity" subtext="Live public GitHub profile and recent repository data. Private repositories are not listed." />
 
         {/* Loading */}
         {loading && (
@@ -54,7 +54,7 @@ export default function GitHub() {
             <i className="fas fa-exclamation-triangle fa-3x mb-3" style={{ color: 'var(--color-gold)' }}></i>
             <p style={{ color: 'var(--text-secondary)' }}>Could not fetch GitHub data. Please visit directly:</p>
             <a href={`https://github.com/${GH_USERNAME}`} target="_blank" rel="noreferrer" className="btn-luxury-gold mt-3">
-              <i className="fab fa-github me-2"></i>github.com/{GH_USERNAME}
+              <i className="fab fa-github me-2"></i>Open GitHub profile
             </a>
           </div>
         )}
@@ -65,10 +65,10 @@ export default function GitHub() {
             {/* Stats */}
             <div className="row g-3 mb-5">
               {[
-                { n: profile.public_repos || 0, l: 'Repositories',  i: 'fa-code-fork'  },
+                { n: profile.public_repos || 0, l: 'Public repositories',  i: 'fa-code-fork'  },
                 { n: profile.followers    || 0, l: 'Followers',     i: 'fa-user-plus'  },
                 { n: profile.following    || 0, l: 'Following',     i: 'fa-users'      },
-                { n: totalStars,               l: 'Total Stars',   i: 'fa-star'       },
+                { n: totalStars,               l: 'Stars in recent repos',   i: 'fa-star'       },
               ].map((s) => (
                 <div className="col-6 col-lg-3" key={s.l}>
                   <div className="glass-card text-center py-4 reveal-scale">
@@ -101,7 +101,7 @@ export default function GitHub() {
                       <i className="fas fa-map-marker-alt me-2" style={{ color: 'var(--color-gold)' }}></i>{profile.location}
                     </p>
                   )}
-                  <a href={profile.html_url} target="_blank" rel="noreferrer" className="btn-luxury-gold" style={{ padding: '10px 20px', fontSize: '0.78rem' }}>
+                  <a href={`https://github.com/${GH_USERNAME}`} target="_blank" rel="noreferrer" className="btn-luxury-gold" style={{ padding: '10px 20px', fontSize: '0.78rem' }}>
                     <i className="fab fa-github me-2"></i>View Full Profile
                   </a>
                 </div>
@@ -109,24 +109,9 @@ export default function GitHub() {
 
               <div className="col-md-7">
                 <div className="glass-card-static p-4 reveal" style={{ height: '100%' }}>
-                  <div className="section-eyebrow mb-3">Contribution Activity (Simulated)</div>
-                  <div className="contribution-grid">
-                    {Array.from({ length: 182 }).map((_, i) => {
-                      const r = Math.random();
-                      const opacity = r < 0.55 ? 0.04 : r < 0.72 ? 0.2 : r < 0.88 ? 0.5 : 1;
-                      return (
-                        <div
-                          key={i}
-                          className="contribution-cell"
-                          style={{ background: `rgba(212,175,55,${opacity})` }}
-                          title={`${Math.floor(r * 5)} contributions`}
-                        ></div>
-                      );
-                    })}
-                  </div>
-                  <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginTop: '1rem' }}>
-                    <i className="fas fa-info-circle me-1"></i>Last 6 months activity visualization
-                  </p>
+                  <div className="section-eyebrow mb-3">Repository activity</div>
+                  <p>See the actual contribution graph and repository history on GitHub. No simulated activity data is shown.</p>
+                  <a href={`https://github.com/${GH_USERNAME}`} target="_blank" rel="noopener noreferrer" className="btn-luxury-outline">View GitHub contributions</a>
                 </div>
               </div>
             </div>
@@ -137,10 +122,10 @@ export default function GitHub() {
               {repos.slice(0, 9).map((repo) => (
                 <div className="col-md-6 col-lg-4" key={repo.id}>
                   <div className="repo-card reveal">
-                    <div className="repo-name">
+                    <a className="repo-name" href={`https://github.com/${GH_USERNAME}/${encodeURIComponent(repo.name)}`} target="_blank" rel="noopener noreferrer">
                       <i className="fas fa-code-branch me-2" style={{ fontSize: '0.78rem' }}></i>
                       {repo.name}
-                    </div>
+                    </a>
                     <div className="repo-desc">{repo.description || 'No description provided.'}</div>
                     <div className="repo-meta">
                       {repo.language && (

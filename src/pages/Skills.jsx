@@ -1,86 +1,11 @@
-// src/pages/Skills.jsx
-import { useState, useEffect, useRef } from 'react';
-import { useScrollReveal } from '../hooks/useScrollReveal';
+import { Link } from 'react-router-dom';
 import SectionTitle from '../components/SectionTitle';
-import SkillBar from '../components/SkillBar';
-import { SKILL_CATEGORIES, CURRENTLY_LEARNING } from '../data/skills';
-
-export default function Skills() {
-  const [animated, setAnimated] = useState(false);
-  const sectionRef = useRef(null);
-  useScrollReveal();
-
-  /* Trigger skill bar animation when section is visible */
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setAnimated(true); },
-      { threshold: 0.15 }
-    );
-    if (sectionRef.current) observer.observe(sectionRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <section className="section-luxury" ref={sectionRef}>
-      <div className="container">
-        <SectionTitle
-          eyebrow="Capabilities"
-          heading="Technical Skills"
-          subtext="Honest self-assessment as a dedicated fresher. Every percentage reflects real hands-on project experience."
-        />
-
-        <div className="row g-4 mb-5">
-          {SKILL_CATEGORIES.map((cat) => (
-            <div className="col-lg-6" key={cat.id}>
-              <div className="skill-category-card reveal">
-                <div className="skill-cat-title">
-                  <i className={`fas ${cat.icon} me-2`}></i>
-                  {cat.title}
-                </div>
-                {cat.skills.map((skill) => (
-                  <SkillBar key={skill.name} name={skill.name} pct={skill.pct} animate={animated} />
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Currently Learning */}
-        <div className="row">
-          <div className="col-lg-8">
-            <div className="currently-learning-box reveal">
-              <div style={{ color: 'var(--color-orange)', fontSize: '0.72rem', letterSpacing: '3px', textTransform: 'uppercase', marginBottom: '1rem' }}>
-                <i className="fas fa-rocket me-2"></i>Currently Exploring
-              </div>
-              <div className="d-flex flex-wrap gap-2">
-                {CURRENTLY_LEARNING.map((item) => (
-                  <span
-                    key={item}
-                    style={{
-                      background: 'rgba(230,126,34,0.1)',
-                      border: '1px solid rgba(230,126,34,0.25)',
-                      color: 'var(--color-orange)',
-                      fontSize: '0.8rem',
-                      padding: '6px 14px',
-                      borderRadius: '2px',
-                      letterSpacing: '1px',
-                    }}
-                  >{item}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className="col-lg-4">
-            <div className="glass-card-static p-4 reveal" style={{ borderColor: 'rgba(212,175,55,0.2)' }}>
-              <div className="section-eyebrow">Learning Approach</div>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', lineHeight: '1.8' }}>
-                I believe in mastering fundamentals before frameworks. Every skill shown here is backed by
-                real projects — not just tutorial completions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
+const groups=[
+ {title:'MERN specialization',skills:['MongoDB','Express.js','React.js','Node.js','REST APIs','Mongoose'],evidence:'/projects/workspace-hrms',label:'Workspace HRMS'},
+ {title:'Modern frontend',skills:['Next.js','TypeScript','JavaScript','HTML5','CSS','Bootstrap','Tailwind CSS','Responsive design'],evidence:'/projects/logiforge',label:'LOGIFORGE'},
+ {title:'Backend & data',skills:['PostgreSQL','SQL','Authentication','Authorization','API integration','Database modeling'],evidence:'/projects/slack-ai-agent',label:'Slack AI Agent'},
+ {title:'AI workflow engineering',skills:['Slack API','AI integrations','Workflow orchestration','Reviewed evidence','Human approval foundations'],evidence:'/projects/slack-ai-agent',label:'Slack AI Agent'},
+ {title:'Engineering tools & practice',skills:['Git','GitHub','Postman','CI/CD','Regression tests','Documentation','Application security'],evidence:'/projects/slack-ai-agent',label:'Engineering evidence'},
+ {title:'Currently studying',skills:['Docker','AWS','DevOps','Kubernetes','Advanced system design','C and DSA'],label:'Learning in progress'}
+];
+export default function Skills(){return <section className="section-luxury"><div className="container"><SectionTitle level={1} eyebrow="Capabilities" heading="Technical skills" subtext="Core skills, demonstrated project experience and ongoing study. No invented proficiency percentages."/><div className="row g-4">{groups.map(g=><div className="col-md-6" key={g.title}><article className="skill-category-card h-100"><h2 className="h4 mb-3">{g.title}</h2><div>{g.skills.map(s=><span className="tech-badge" key={s}>{s}</span>)}</div>{g.evidence?<Link className="btn-luxury-outline mt-3" to={g.evidence}>Evidence: {g.label}</Link>:<p className="mt-3 text-secondary">{g.label} — not claimed as professional mastery.</p>}</article></div>)}</div></div></section>}

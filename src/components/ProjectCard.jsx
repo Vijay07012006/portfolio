@@ -1,50 +1,19 @@
-// src/components/ProjectCard.jsx
 import { Link } from 'react-router-dom';
-
-const CATEGORY_STYLES = {
-  react:  { cls: 'badge-react',  label: 'React' },
-  ui:     { cls: 'badge-ui',     label: 'UI Clone' },
-  logic:  { cls: 'badge-logic',  label: 'Logic' },
-};
-
-export default function ProjectCard({ project }) {
-  const catStyle = CATEGORY_STYLES[project.category] || CATEGORY_STYLES.react;
-
-  return (
-    <div className="project-card reveal-scale">
-      {/* Thumbnail */}
-      <div className="project-thumb">
-        <i className={`fas ${project.icon} project-thumb-icon`}></i>
-        <span className={`project-category-badge ${catStyle.cls}`}>{catStyle.label}</span>
-        {project.featured && <span className="featured-badge">Featured</span>}
-      </div>
-
-      {/* Body */}
-      <div className="project-body">
-        <h5 className="project-title">{project.title}</h5>
-        <p className="project-desc">{project.desc}</p>
-        <div>
-          {project.tech.map((t) => (
-            <span key={t} className="tech-badge">{t}</span>
-          ))}
-        </div>
-        <div className="project-actions">
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noreferrer"
-            className="project-btn project-btn-github"
-          >
-            <i className="fab fa-github me-1"></i>GitHub
-          </a>
-          <Link
-            to={`/projects/${project.id}`}
-            className="project-btn project-btn-demo"
-          >
-            <i className="fas fa-arrow-right me-1"></i>Details
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
+export default function ProjectCard({project}) {
+ return <article className="project-card h-100">
+   <div className="project-thumb">
+     {project.image ? <img loading="lazy" decoding="async" src={project.image} alt={project.imageAlt} width="1200" height="720" /> : <i aria-hidden="true" className={`fas ${project.icon} project-thumb-icon`}/>}
+     <span className="project-category-badge badge-react">{project.category === 'ai' ? 'AI automation' : project.category === 'planning' ? 'In development' : project.category === 'react' ? 'Web application' : 'Practice'}</span>
+   </div>
+   <div className="project-body">
+     <span className="project-state">{project.status}</span>
+     <h3 className="project-title">{project.title}</h3><p className="project-desc">{project.desc}</p>
+     <div>{project.tech.map(t => <span key={t} className="tech-badge">{t}</span>)}</div>
+     <div className="project-actions">
+       <Link to={`/projects/${project.id}`} className="project-btn project-btn-demo">Case study <span aria-hidden="true">→</span></Link>
+       {project.demo && <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-btn project-btn-github">Live demo</a>}
+       {project.github && <a href={project.github} target="_blank" rel="noopener noreferrer" className="project-btn project-btn-github">Source</a>}
+     </div>
+   </div>
+ </article>;
 }

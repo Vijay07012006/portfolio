@@ -11,3 +11,6 @@ dist/
 *.key
 *.p12
 *.pfx
+
+# Local browser test artifacts
+test-results/
