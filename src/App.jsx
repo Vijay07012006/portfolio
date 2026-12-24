@@ -9,23 +9,32 @@ import BackToTopButton from './components/BackToTopButton';
 import ScrollProgressBar from './components/ScrollProgressBar';
 
 // Pages
-import { useEffect } from 'react';
-import Services from './pages/Services';
+import { useEffect, lazy, Suspense } from 'react';
+import {pageMetadata,SITE_ORIGIN} from './data/seo.js';
+import {Analytics} from '@vercel/analytics/react';
+import {filterAnalyticsEvent} from './data/analytics.js';
+const Services=lazy(()=>import('./pages/Services'));
 import Home          from './pages/Home';
-import About         from './pages/About';
-import Skills        from './pages/Skills';
-import Projects      from './pages/Projects';
-import ProjectDetail from './pages/ProjectDetail';
-import Experience    from './pages/Experience';
-import Resume        from './pages/Resume';
-import GitHub        from './pages/GitHub';
-import Contact       from './pages/Contact';
-import Docs          from './pages/Docs';
-import NotFound      from './pages/NotFound';
+const About=lazy(()=>import('./pages/About'));
+const Skills=lazy(()=>import('./pages/Skills'));
+const Projects=lazy(()=>import('./pages/Projects'));
+const ProjectDetail=lazy(()=>import('./pages/ProjectDetail'));
+const Experience=lazy(()=>import('./pages/Experience'));
+const Resume=lazy(()=>import('./pages/Resume'));
+const GitHub=lazy(()=>import('./pages/GitHub'));
+const Contact=lazy(()=>import('./pages/Contact'));
+const Docs=lazy(()=>import('./pages/Docs'));
+const NotFound=lazy(()=>import('./pages/NotFound'));
 
 export default function App() {
   const {pathname}=useLocation();
-  useEffect(()=>{const title=pathname==='/'?'MERN Full-Stack Developer':pathname.split('/').filter(Boolean).pop().replace(/-/g,' ');document.title=title.replace(/\b\w/g,c=>c.toUpperCase())+' | Vijay Kumar';},[pathname]);
+  useEffect(()=>{const meta=pageMetadata(pathname);document.title=meta.title;
+    const set=(selector,value,attr='content')=>document.querySelector(selector)?.setAttribute(attr,value);
+    set('meta[name="description"]',meta.description);set('meta[property="og:title"]',meta.title);
+    set('meta[property="og:description"]',meta.description);set('meta[property="og:image"]',meta.image);
+    set('meta[property="og:url"]',meta.canonical);set('link[rel="canonical"]',meta.canonical,'href');
+    set('meta[name="robots"]',meta.indexable?'index,follow':'noindex,follow');
+  },[pathname]);
   return (
     <>
       {/* Global UI */}
@@ -36,7 +45,7 @@ export default function App() {
 
       {/* Page Content */}
       <main id="main-content" tabIndex={-1} className="page-wrapper">
-        <Routes>
+        <Suspense fallback={<p className="container py-5" role="status">Loading page…</p>}><Routes>
           <Route path="/"              element={<Home />} />
           <Route path="/about"         element={<About />} />
           <Route path="/skills"        element={<Skills />} />
@@ -49,11 +58,12 @@ export default function App() {
           <Route path="/contact"       element={<Contact />} />
           <Route path="/docs"          element={<Docs />} />
           <Route path="*"              element={<NotFound />} />
-        </Routes>
+        </Routes></Suspense>
       </main>
 
       <Footer />
       <BackToTopButton />
+      {window.location.origin===SITE_ORIGIN && <Analytics beforeSend={filterAnalyticsEvent} mode="production" debug={false}/> }
     </>
   );
 }

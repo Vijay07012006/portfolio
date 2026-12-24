@@ -31,7 +31,8 @@ export default function Home() {
                 <div className="profile-frame">
                   {/* 🔥 Profile Image Added */}
                   <img
-                    src="/assets/vijay(1).jpg"
+                    src="/assets/vijay-profile.webp"
+                    width="400" height="400" decoding="async" fetchPriority="high"
                     alt="Vijay Kumar Chaudhary"
                     style={{
                       width: "100%",
