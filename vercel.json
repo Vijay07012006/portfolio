@@ -7,43 +7,43 @@
   "rewrites": [
     {
       "source": "/about",
-      "destination": "/index.html"
+      "destination": "/about.html"
     },
     {
       "source": "/skills",
-      "destination": "/index.html"
+      "destination": "/skills.html"
     },
     {
       "source": "/projects",
-      "destination": "/index.html"
+      "destination": "/projects.html"
     },
     {
       "source": "/experience",
-      "destination": "/index.html"
+      "destination": "/experience.html"
     },
     {
       "source": "/resume",
-      "destination": "/index.html"
+      "destination": "/resume.html"
     },
     {
       "source": "/github",
-      "destination": "/index.html"
+      "destination": "/github.html"
     },
     {
       "source": "/contact",
-      "destination": "/index.html"
+      "destination": "/contact.html"
     },
     {
       "source": "/services",
-      "destination": "/index.html"
+      "destination": "/services.html"
     },
     {
       "source": "/docs",
-      "destination": "/index.html"
+      "destination": "/docs.html"
     },
     {
       "source": "/projects/:id",
-      "destination": "/index.html"
+      "destination": "/projects/:id.html"
     }
   ],
   "headers": [
@@ -68,7 +68,7 @@
         },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto:; upgrade-insecure-requests"
+          "value": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://avatars.githubusercontent.com; font-src 'self' data:; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self' mailto: https://formspree.io; upgrade-insecure-requests"
         }
       ]
     }

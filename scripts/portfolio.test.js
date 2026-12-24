@@ -2,7 +2,9 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {PROJECTS} from '../src/data/projects.js';
 import {FEATURED} from '../src/data/featured.js';
-import {createContactDraft} from '../src/data/contact.js';
+import {createContactDraft,CONTACT_ENDPOINT} from '../src/data/contact.js';
+import {SEO_PATHS,pageMetadata,SITE_ORIGIN} from '../src/data/seo.js';
+import {filterAnalyticsEvent} from '../src/data/analytics.js';
 import {existsSync,readFileSync} from 'node:fs';
 import {PERSONAL_INFO,TIMELINE} from '../src/data/timeline.js';
 test('all 27 original learning projects preserved; current projects included',()=>{
@@ -29,4 +31,20 @@ test('identity and status are consistent and public resume exists',()=>{
 });
 test('Vercel config has deep link rewrites and defensible headers',()=>{
  const cfg=JSON.parse(readFileSync('vercel.json','utf8'));assert.ok(cfg.rewrites.some(r=>r.source==='/projects/:id'));assert.ok(cfg.headers[0].headers.some(h=>h.key==='Content-Security-Policy'&&h.value.includes("script-src 'self'")));
+});
+
+test('hosted contact permits exact provider and keeps script CSP restricted',()=>{
+ assert.equal(CONTACT_ENDPOINT,'https://formspree.io/f/mbgyqroy');
+ const cfg=JSON.parse(readFileSync('vercel.json','utf8'));const csp=cfg.headers[0].headers.find(h=>h.key==='Content-Security-Policy').value;
+ assert.ok(csp.includes("form-action 'self' mailto: https://formspree.io;"));
+ assert.ok(csp.includes("script-src 'self';"));
+});
+test('distinct path metadata covers each project without private URLs',()=>{
+ assert.equal(SEO_PATHS.length,42);assert.equal(new Set(SEO_PATHS.map(path=>pageMetadata(path).canonical)).size,42);
+ for(const path of SEO_PATHS){const meta=pageMetadata(path);assert.equal(meta.canonical,SITE_ORIGIN+path);assert.ok(meta.indexable);assert.ok(meta.image.startsWith(SITE_ORIGIN));}
+ assert.equal(pageMetadata('/projects/not-real').indexable,false);
+});
+test('analytics emits only known public page views; never sends query/hash or custom events',()=>{
+ assert.deepEqual(filterAnalyticsEvent({type:'pageview',url:SITE_ORIGIN+'/contact?email=test@example.com#private'}),{type:'pageview',url:SITE_ORIGIN+'/contact'});
+ for(const event of [{type:'event',url:SITE_ORIGIN+'/contact'},{type:'pageview',url:'https://example.com/'},{type:'pageview',url:SITE_ORIGIN+'/unknown'}])assert.equal(filterAnalyticsEvent(event),null);
 });
